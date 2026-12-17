@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Sloppify</title>
+  <style>
+    :root {
+      --bg: #F7F6F4; --surface: #FFFFFF; --ink: #111111; --muted: #585550;
+      --line: rgba(17, 17, 17, 0.10); --gold: #C69B3A;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0E0E0F; --surface: #1A1A1C; --ink: #F7F6F4; --muted: #ADAAA4;
+        --line: rgba(255, 255, 255, 0.12); --gold: #E0B750;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 740px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .brand { font-weight: 900; letter-spacing: 0.14em; font-size: 15px; text-decoration: none; color: var(--ink); }
+    nav { display: flex; gap: 18px; font-size: 14px; font-weight: 600; }
+    nav a { color: var(--muted); text-decoration: none; }
+    h1 { font-size: 32px; margin: 32px 0 8px; }
+    .updated { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+    h2 { font-size: 19px; margin: 28px 0 8px; }
+    p, li { color: var(--muted); font-size: 15px; }
+    a { color: var(--ink); }
+    .box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">SLOPPIFY</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html#contact">Support</a>
+      </nav>
+    </header>
+
+    <h1>Privacy Policy</h1>
+    <p class="updated">Effective Date: December 17, 2026</p>
+
+    <div class="box">
+      <strong>Plain-English Summary:</strong> Sloppify does not track you across apps or websites (<code>NSPrivacyTracking = false</code>), never sells your data, deletes uploaded friend photos within 24 hours, and lets you permanently delete your account inside the app at any time.
+    </div>
+
+    <h2>1. On-Device Data</h2>
+    <p>Sloppify stores your anonymous session token securely in the iOS Keychain and keeps lightweight preferences (such as AI consent confirmation and cached credit balance) in local <code>UserDefaults</code> on your device.</p>
+
+    <h2>2. Backend, Authentication &amp; AI Processing</h2>
+    <ul>
+      <li><strong>Anonymous Session &amp; Optional Sign in with Apple:</strong> Launching Sloppify creates an anonymous Supabase user ID so you can make your first poster without a login wall. You may optionally link your Apple Account to preserve purchased credit packs across devices.</li>
+      <li><strong>Third-Party AI Providers (Explicit Consent):</strong> Before any prompt or photo leaves your device, Sloppify asks for explicit one-time consent. Your prompt text, style, and language are sent to <strong>OpenAI</strong> (for safety moderation and deadpan poster copy) and <strong>fal</strong> (running GPT Image 2.5 Flare to render your poster).</li>
+      <li><strong>Friend Photos:</strong> Optional reference photos require confirmation that you have the person's permission and that they are an adult.</li>
+    </ul>
+
+    <h2>3. Purchases &amp; Credit Packs</h2>
+    <p>In-app purchases (5 Poster Pack and 15 Poster Pack) are processed exclusively by Apple through StoreKit 2. We verify signed Apple transaction receipts on our server to credit your account ledger and may share anonymous purchase events with Superwall for paywall presentation. We never receive or store your payment card details.</p>
+
+    <h2>4. Data Retention</h2>
+    <ul>
+      <li><strong>Uploaded Photos:</strong> Automatically deleted from our private storage within <strong>24 hours</strong>.</li>
+      <li><strong>Generated Posters &amp; Account Records:</strong> Kept private to your account so you can view, share, or re-download them until you delete your account.</li>
+    </ul>
+
+    <h2>5. Your Choices &amp; Permanent Account Deletion</h2>
+    <p>You can permanently delete your account directly inside the app at any time: open <strong>My Posters &amp; Settings &rarr; Delete Account Permanently</strong>. This removes your authentication record, uploaded photos, generated posters, and profile data from our servers and clears local app state.</p>
+
+    <h2>6. Support Requests &amp; Contact</h2>
+    <p>If you have questions about privacy or need help with a purchase, please submit a request through our <a href="support.html#contact">online support form</a>. Support submissions are stored securely so we can respond if you choose to provide an optional reply address.</p>
+  </div>
+</body>
+</html>

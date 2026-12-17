@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — Sloppify</title>
+  <style>
+    :root {
+      --bg: #F7F6F4; --surface: #FFFFFF; --ink: #111111; --muted: #585550;
+      --line: rgba(17, 17, 17, 0.12); --gold: #C69B3A;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0E0E0F; --surface: #1A1A1C; --ink: #F7F6F4; --muted: #ADAAA4;
+        --line: rgba(255, 255, 255, 0.14); --gold: #E0B750;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 740px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .brand { font-weight: 900; letter-spacing: 0.14em; font-size: 15px; text-decoration: none; color: var(--ink); }
+    nav { display: flex; gap: 18px; font-size: 14px; font-weight: 600; }
+    nav a { color: var(--muted); text-decoration: none; }
+    h1 { font-size: 32px; margin: 32px 0 8px; }
+    h2 { font-size: 20px; margin: 32px 0 12px; }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 16px 18px; margin-bottom: 12px;
+    }
+    .faq-item h3 { margin: 0 0 6px; font-size: 16px; }
+    .faq-item p { margin: 0; font-size: 14px; color: var(--muted); }
+    form {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 22px; display: flex; flex-direction: column; gap: 14px;
+    }
+    label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    input, select, textarea {
+      font: inherit; font-size: 15px; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    button {
+      min-height: 48px; border-radius: 12px; border: none; background: var(--ink); color: var(--bg);
+      font-weight: 700; font-size: 15px; cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    #form-status { font-size: 14px; font-weight: 600; min-height: 22px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">SLOPPIFY</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </header>
+
+    <h1>Sloppify Support</h1>
+    <p style="color: var(--muted);">Quick answers to common questions, plus our direct support form below.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Do purchased poster credits expire?</h3>
+      <p>No. Both the 5 Poster Pack and 15 Poster Pack are one-time consumable purchases whose credits never expire. There are no subscriptions.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I keep my credits if I switch iPhones?</h3>
+      <p>Open <strong>My Posters &amp; Settings</strong> in Sloppify and tap <strong>Continue with Apple</strong> to link your Apple Account to your credit ledger.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What happens if a poster fails to generate?</h3>
+      <p>Sloppify automatically retries twice. If it still fails, your credit is refunded to your balance automatically.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I delete my account and data?</h3>
+      <p>Open <strong>My Posters &amp; Settings &rarr; Delete Account Permanently</strong> inside the app. Uploaded friend photos are also deleted automatically within 24 hours.</p>
+    </div>
+
+    <h2 id="contact">Contact Support</h2>
+    <form id="support-form" novalidate>
+      <label>
+        Category
+        <select name="category" required>
+          <option value="Billing & Credits">Billing &amp; Credits</option>
+          <option value="Poster Generation">Poster Generation</option>
+          <option value="Safety & Content Report">Safety &amp; Content Report</option>
+          <option value="Account & Privacy">Account &amp; Privacy</option>
+          <option value="General Feedback">General Feedback</option>
+        </select>
+      </label>
+
+      <label>
+        Message
+        <textarea name="message" required minlength="5" maxlength="4000" placeholder="Tell us what happened and how we can help..."></textarea>
+      </label>
+
+      <label>
+        Optional Reply Address (only if you want a reply)
+        <input type="email" name="reply_email" placeholder="you@example.com">
+      </label>
+
+      <!-- Honeypot field for spam protection -->
+      <div class="hp" aria-hidden="true">
+        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <button type="submit" id="submit-btn">Send Message</button>
+      <div id="form-status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      // Configure your deployed Supabase project URL here once provisioned
+      const SUPABASE_URL = window.SLOPPIFY_SUPABASE_URL || "https://YOUR_PROJECT_REF.supabase.co";
+      const ENDPOINT = SUPABASE_URL.replace(/\/$/, "") + "/functions/v1/support-contact";
+
+      const form = document.getElementById("support-form");
+      const statusEl = document.getElementById("form-status");
+      const btn = document.getElementById("submit-btn");
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const payload = {
+          category: String(fd.get("category") || "General"),
+          message: String(fd.get("message") || "").trim(),
+          reply_email: String(fd.get("reply_email") || "").trim(),
+          website: String(fd.get("website") || ""),
+          app_version: "1.0.0"
+        };
+
+        if (payload.message.length < 5) {
+          statusEl.textContent = "Please write at least a short message before sending.";
+          return;
+        }
+
+        btn.disabled = true;
+        statusEl.textContent = "Sending...";
+
+        try {
+          if (SUPABASE_URL.includes("YOUR_PROJECT_REF")) {
+            statusEl.textContent = "Message validated! Once the Supabase project URL is configured, submissions post directly to /functions/v1/support-contact.";
+            form.reset();
+            return;
+          }
+          const res = await fetch(ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error("Could not submit right now.");
+          statusEl.textContent = "Thanks — your message has been received by Sloppify Support.";
+          form.reset();
+        } catch (err) {
+          statusEl.textContent = "Could not send right now. Please try again in a moment.";
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
