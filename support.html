@@ -86,10 +86,21 @@
     </div>
 
     <h2 id="contact">Contact Support</h2>
-    <form id="support-form" novalidate>
+    <p>Send a message below and we'll follow up at the email you provide. No account required.</p>
+    <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="22474bc3-3b7b-4eb6-ac8c-f58f72166434" />
+      <input type="hidden" name="from_name" value="Sloppify Support" />
+      <input type="hidden" name="app" value="Sloppify (iOS)" />
+      <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
+
       <label>
-        Category
-        <select name="category" required>
+        Your Email (so we can reply)
+        <input id="email" type="email" name="email" required placeholder="you@example.com" />
+      </label>
+
+      <label>
+        Topic
+        <select id="topic" name="topic" required>
           <option value="Billing & Credits">Billing &amp; Credits</option>
           <option value="Poster Generation">Poster Generation</option>
           <option value="Safety & Content Report">Safety &amp; Content Report</option>
@@ -99,19 +110,14 @@
       </label>
 
       <label>
-        Message
-        <textarea name="message" required minlength="5" maxlength="4000" placeholder="Tell us what happened and how we can help..."></textarea>
+        Subject
+        <input id="subject-input" type="text" required maxlength="140" placeholder="Short summary" />
       </label>
 
       <label>
-        Optional Reply Address (only if you want a reply)
-        <input type="email" name="reply_email" placeholder="you@example.com">
+        Message
+        <textarea id="message" name="message" required minlength="5" maxlength="4000" placeholder="Tell us what happened and how we can help..."></textarea>
       </label>
-
-      <!-- Honeypot field for spam protection -->
-      <div class="hp" aria-hidden="true">
-        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-      </div>
 
       <button type="submit" id="submit-btn">Send Message</button>
       <div id="form-status" role="status" aria-live="polite"></div>
@@ -120,51 +126,39 @@
 
   <script>
     (function () {
-      // Configure your deployed Supabase project URL here once provisioned
-      const SUPABASE_URL = window.SLOPPIFY_SUPABASE_URL || "https://YOUR_PROJECT_REF.supabase.co";
-      const ENDPOINT = SUPABASE_URL.replace(/\/$/, "") + "/functions/v1/support-contact";
-
-      const form = document.getElementById("support-form");
-      const statusEl = document.getElementById("form-status");
-      const btn = document.getElementById("submit-btn");
+      var form = document.getElementById("support-form");
+      var statusEl = document.getElementById("form-status");
+      var btn = document.getElementById("submit-btn");
 
       form.addEventListener("submit", async function (e) {
         e.preventDefault();
-        const fd = new FormData(form);
-        const payload = {
-          category: String(fd.get("category") || "General"),
-          message: String(fd.get("message") || "").trim(),
-          reply_email: String(fd.get("reply_email") || "").trim(),
-          website: String(fd.get("website") || ""),
-          app_version: "1.0.0"
-        };
-
-        if (payload.message.length < 5) {
-          statusEl.textContent = "Please write at least a short message before sending.";
-          return;
-        }
-
         btn.disabled = true;
-        statusEl.textContent = "Sending...";
+        btn.textContent = "Sending…";
+        statusEl.textContent = "";
+
+        var topic = document.getElementById("topic").value;
+        var summary = document.getElementById("subject-input").value.trim();
+        var data = new FormData(form);
+        data.append("subject", "[Sloppify] " + topic + ": " + summary);
 
         try {
-          if (SUPABASE_URL.includes("YOUR_PROJECT_REF")) {
-            statusEl.textContent = "Message validated! Once the Supabase project URL is configured, submissions post directly to /functions/v1/support-contact.";
-            form.reset();
-            return;
-          }
-          const res = await fetch(ENDPOINT, {
+          var res = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
+            body: data,
+            headers: { "Accept": "application/json" }
           });
-          if (!res.ok) throw new Error("Could not submit right now.");
-          statusEl.textContent = "Thanks — your message has been received by Sloppify Support.";
-          form.reset();
+          var json = await res.json();
+          if (res.ok && json.success) {
+            statusEl.textContent = "Thanks — your message has been sent. We'll reply to your email soon.";
+            form.reset();
+          } else {
+            throw new Error(json.message || "Submission failed");
+          }
         } catch (err) {
-          statusEl.textContent = "Could not send right now. Please try again in a moment.";
+          statusEl.textContent = "Couldn't send right now. Please try again in a moment.";
         } finally {
           btn.disabled = false;
+          btn.textContent = "Send Message";
         }
       });
     })();
